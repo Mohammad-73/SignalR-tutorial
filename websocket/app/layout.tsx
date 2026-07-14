@@ -8,6 +8,7 @@ import { siteConfig } from "@/config/site";
 import { fontSans } from "@/config/fonts";
 import { Navbar } from "@/components/navbar";
 import SignalRProvider from "@/provider/signalR.provider";
+import { AppProvider } from "@/provider/app.provider";
 
 export const metadata: Metadata = {
   title: {
@@ -41,6 +42,7 @@ export default function RootLayout({
           fontSans.variable,
         )}
       >
+        <AppProvider>
         <SignalRProvider/>
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
           <div className="relative flex flex-col h-screen">
@@ -50,6 +52,7 @@ export default function RootLayout({
             </main>
           </div>
         </Providers>
+        </AppProvider>
       </body>
     </html>
   );

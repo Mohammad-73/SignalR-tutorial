@@ -2,7 +2,9 @@ import * as signalR from "@microsoft/signalr";
 
 export let connection: signalR.HubConnection | null = null;
 
-export const startSignalRConnection = async () => {
+export const startSignalRConnection = async (
+  setProgress: (value: number) => void,
+) => {
   if (connection) return;
 
   connection = new signalR.HubConnectionBuilder()
@@ -21,6 +23,8 @@ export const startSignalRConnection = async () => {
   connection.on("ReceiveProgress", (message: string) => {
     try {
       console.log(message);
+      const progressValue = parseInt(message, 10);
+      setProgress(progressValue);
     } catch (err) {
       console.log("Error parsing data", err);
     }
