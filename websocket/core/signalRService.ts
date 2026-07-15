@@ -1,4 +1,8 @@
 import * as signalR from "@microsoft/signalr";
+export interface Location {
+  lat: number;
+  lon: number;
+}
 
 export let connection: signalR.HubConnection | null = null;
 
@@ -29,12 +33,29 @@ export const startSignalRConnection = async (
       console.log("Error parsing data", err);
     }
   });
+
+  connection.on("ReceiveLocation", (message: any) => {
+    try {
+      const location = message as Location;
+      console.log(location);
+    } catch {}
+  });
 };
 
 export const startProgress = async () => {
   if (connection?.state === signalR.HubConnectionState.Connected) {
     try {
       await connection.invoke("StartLongRunningTask");
+    } catch (err) {
+      console.log("SignalR send message error: " + err);
+    }
+  }
+};
+
+export const startTracking = async () => {
+  if (connection?.state === signalR.HubConnectionState.Connected) {
+    try {
+      await connection.invoke("StartTracking");
     } catch (err) {
       console.log("SignalR send message error: " + err);
     }
