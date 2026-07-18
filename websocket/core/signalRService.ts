@@ -8,6 +8,7 @@ export let connection: signalR.HubConnection | null = null;
 
 export const startSignalRConnection = async (
   setProgress: (value: number) => void,
+  addLocation: (location: Location) => void,
 ) => {
   if (connection) return;
 
@@ -37,7 +38,7 @@ export const startSignalRConnection = async (
   connection.on("ReceiveLocation", (message: any) => {
     try {
       const location = message as Location;
-      console.log(location);
+      addLocation(location);
     } catch {}
   });
 };
