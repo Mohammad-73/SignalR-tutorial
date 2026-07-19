@@ -5,13 +5,13 @@ import { useEffect } from "react";
 import { useAppContext } from "./app.provider";
 
 const SignalRProvider = () => {
-    const app = useAppContext();
+  const app = useAppContext();
 
-    useEffect(()=>{
-        startSignalRConnection(app.setProgress);
-    },[])
+  useEffect(() => {
+    startSignalRConnection(app.setProgress, app.addLocation);
+  }, []);
 
-    return null;
-}
+  return null;
+};
 
 export default SignalRProvider;
