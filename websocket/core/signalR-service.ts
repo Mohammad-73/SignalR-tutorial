@@ -8,7 +8,7 @@ export const startSignalRConnection = async (token: string) => {
   if (connection) return;
 
   connection = new signalR.HubConnectionBuilder()
-    .withUrl("https://localhost:7142", {
+    .withUrl("https://localhost:7142/messageHub", {
       accessTokenFactory: () => token,
     })
     .build();
